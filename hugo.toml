@@ -49,3 +49,12 @@ page = ["HTML"]
 [params]
 # Shown on the Contact page. The owner confirms which of his addresses to publish.
 email = "abdallah.ibrahim.ismail15@gmail.com"
+
+# Person data for the JSON-LD in layouts/partials/structured-data.html (search engines and AI answer engines).
+# sameAs lists the profiles that are the same person; it tells this person apart from others with the same name.
+[params.person]
+name = "Abdallah Ibrahim Ismail"
+alternateName = ["Abdallah Ismail", "عبدالله إبراهيم إسماعيل"]
+jobTitle = "Software Engineer"
+knowsAbout = ["Backend engineering", "DevOps", "Platform engineering", "Cloud infrastructure", "Kubernetes", "AI pipelines"]
+sameAs = ["https://github.com/Apolo151", "https://www.linkedin.com/in/abdallah-ismail15/"]
