@@ -717,6 +717,37 @@ PROD_HITS=$(grep -rniE "${PROD_PATTERN}" content data public --include='*.md' --
 grep -niE 'in production' content/work/eks-migration.md public/work/eks-migration/index.html >/dev/null && fail "the EKS case study must not claim production use"
 grep -q 'projects I built and ran' content/about.md && fail "About says 'ran' but the profile README does not"
 
+# --- Structured data (JSON-LD): Person on every page, ProfilePage on home and About, BlogPosting/Article on posts ---
+python3 -I - <<'PY' || fail "JSON-LD structured data is missing or wrong (see the message above)"
+import json, re, sys
+def graph(path):
+    html = open(path, encoding="utf-8").read()
+    blocks = re.findall(r'<script type="?application/ld\+json"?>(.*?)</script>', html, re.S)
+    if len(blocks) != 1:
+        sys.exit(f"{path}: expected 1 JSON-LD block, found {len(blocks)}")
+    return json.loads(blocks[0])["@graph"]
+def types(g): return {n["@type"] for n in g}
+person_id = "https://abdallahismail.com/#person"
+for path, want in [
+    ("public/index.html", {"Person", "ProfilePage", "WebSite"}),
+    ("public/ar/index.html", {"Person", "ProfilePage", "WebSite"}),
+    ("public/about/index.html", {"Person", "ProfilePage"}),
+    ("public/writing/staging-outage/index.html", {"Person", "BlogPosting"}),
+    ("public/work/eks-migration/index.html", {"Person", "Article"}),
+    ("public/contact/index.html", {"Person"}),
+]:
+    g = graph(path)
+    if types(g) != want:
+        sys.exit(f"{path}: JSON-LD types {sorted(types(g))}, expected {sorted(want)}")
+    person = next(n for n in g if n["@type"] == "Person")
+    if person["@id"] != person_id or not person.get("sameAs") or not person.get("name"):
+        sys.exit(f"{path}: Person lacks the site @id, name or sameAs")
+    for n in g:
+        if n["@type"] in ("BlogPosting", "Article"):
+            if n.get("author", {}).get("@id") != person_id or not n.get("headline") or not n.get("datePublished"):
+                sys.exit(f"{path}: {n['@type']} lacks author, headline or datePublished")
+PY
+
 # the built site passes the public-content safety checker too
 python3 -I tools/check_public.py "${DL_ARGS[@]}" public || fail "check_public found problems in public/"
 
