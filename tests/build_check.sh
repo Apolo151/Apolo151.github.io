@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-EXPECTED_BASE_URL="https://apolo151.me/"
+EXPECTED_BASE_URL="https://abdallahismail.com/"
 fail() { echo "FAIL: $1" >&2; exit 1; }
 cleanup() { rm -rf "${FX:-}" "${PT:-}" "${FS:-}" "${FW:-}"; }
 trap cleanup EXIT
@@ -41,7 +41,7 @@ LS=$(printf '%s' "${HEAD}" | grep -bo 'rel="\?stylesheet' | head -1 | cut -d: -f
 [ "${TS}" -lt "${LS}" ] || fail "theme script must come before the stylesheet"
 printf '%s' "${HEAD}" | grep -Eq '<script[^>]*src=' && fail "head has an external theme script (must be inline)"
 grep -Eq '<html[^>]*data-theme=' public/index.html || fail "html has no data-theme attribute by default"
-if grep -Eoh '(href|src)="?https?://[^" >]+' public/index.html | grep -Ev '^(href|src)="?https://apolo151\.me(/|$)' | grep -q .; then
+if grep -Eoh '(href|src)="?https?://[^" >]+' public/index.html | grep -Ev '^(href|src)="?https://abdallahismail\.com(/|$)' | grep -q .; then
   fail "page references a third-party host"
 fi
 if printf '%s' "${ALL_CSS}" | grep -Eq 'https?://|@import'; then
@@ -83,13 +83,13 @@ grep -q 'hreflang' public/contact/index.html && fail "untranslated page has href
 [ ! -f public/en/index.html ] || grep -q 'http-equiv=refresh' public/en/index.html || fail "/en/ must only redirect to the root"
 # canonical and alternates carry the baseURL host
 for f in public/contact/index.html public/experience/index.html public/index.html public/ar/index.html; do
-  grep -Eq '<link rel="?canonical"? href="?https://apolo151\.me/' "$f" || fail "$f canonical missing or off-host"
+  grep -Eq '<link rel="?canonical"? href="?https://abdallahismail\.com/' "$f" || fail "$f canonical missing or off-host"
   while read -r u; do
-    case "$u" in https://apolo151.me/*) ;; *) fail "$f has off-host canonical/alternate: $u";; esac
+    case "$u" in https://abdallahismail.com/*) ;; *) fail "$f has off-host canonical/alternate: $u";; esac
   done < <(grep -Eo '<link rel="?(canonical|alternate)"?[^>]*href="?[^" >]+' "$f" | grep -Eo 'href="?[^" >]+' | sed -E 's/^href="?//')
 done
-grep -Eq 'rel="?alternate"? hreflang="?ar"? href="?https://apolo151\.me/ar/"?[ >]' public/index.html || fail "en home lacks ar alternate"
-grep -Eq 'rel="?alternate"? hreflang="?en"? href="?https://apolo151\.me/"?[ >]' public/ar/index.html || fail "ar home lacks en alternate"
+grep -Eq 'rel="?alternate"? hreflang="?ar"? href="?https://abdallahismail\.com/ar/"?[ >]' public/index.html || fail "en home lacks ar alternate"
+grep -Eq 'rel="?alternate"? hreflang="?en"? href="?https://abdallahismail\.com/"?[ >]' public/ar/index.html || fail "ar home lacks en alternate"
 # header: i18n, language-prefixed hrefs, aria-current
 # Task 9 fix round: on Arabic pages, items with no Arabic page link to the English page (prefixed links are
 # checked on the fixture site, which has Arabic inner pages); see the link-resolution check in the Task 9 block.
@@ -105,8 +105,8 @@ grep -Eq '<a href="?/work/"?>Work</a>' public/experience/index.html || fail "non
 grep -Eq '<a class="?cta-contact"? href="?/contact/"?>Contact</a>' public/index.html || fail "en home lacks cta_contact button"
 grep -Eq '<a class="?cta-contact"? href="?/contact/"?>تواصل معي</a>' public/ar/index.html || fail "ar home cta must fall back to the English contact page"
 # x-default alternate points at the English URL
-grep -Eq 'hreflang="?x-default"? href="?https://apolo151\.me/"?[ >]' public/index.html || fail "en home lacks x-default"
-grep -Eq 'hreflang="?x-default"? href="?https://apolo151\.me/"?[ >]' public/ar/index.html || fail "ar home lacks x-default"
+grep -Eq 'hreflang="?x-default"? href="?https://abdallahismail\.com/"?[ >]' public/index.html || fail "en home lacks x-default"
+grep -Eq 'hreflang="?x-default"? href="?https://abdallahismail\.com/"?[ >]' public/ar/index.html || fail "ar home lacks x-default"
 grep -q 'x-default' public/contact/index.html && fail "untranslated page has x-default"
 grep -q 'الأعمال' public/ar/index.html || fail "ar nav not translated"
 # full key parity between the two languages
@@ -426,13 +426,13 @@ done
 [ ! -e public/work/machathon-and-stp ] || fail "draft case study built"
 for sm in public/en/sitemap.xml public/ar/sitemap.xml; do [ -f "${sm}" ] || fail "${sm} missing"; done
 for u in work/machathon-and-stp/; do
-  grep -q "apolo151.me/${u}<" public/en/sitemap.xml && fail "draft ${u} in the en sitemap"
-  grep -q "apolo151.me/ar/${u}<" public/ar/sitemap.xml && fail "draft ${u} in the ar sitemap"
+  grep -q "abdallahismail.com/${u}<" public/en/sitemap.xml && fail "draft ${u} in the en sitemap"
+  grep -q "abdallahismail.com/ar/${u}<" public/ar/sitemap.xml && fail "draft ${u} in the ar sitemap"
 done
 for u in "" work/ work/eks-migration/ work/event-driven-migration/ work/freelance-systems/ experience/ open-source/ contact/; do
-  grep -q "<loc>https://apolo151.me/${u}</loc>" public/en/sitemap.xml || fail "live page /${u} missing from the en sitemap"
+  grep -q "<loc>https://abdallahismail.com/${u}</loc>" public/en/sitemap.xml || fail "live page /${u} missing from the en sitemap"
 done
-grep -q "<loc>https://apolo151.me/ar/</loc>" public/ar/sitemap.xml || fail "ar home missing from the ar sitemap"
+grep -q "<loc>https://abdallahismail.com/ar/</loc>" public/ar/sitemap.xml || fail "ar home missing from the ar sitemap"
 # live case studies: problem first, no "what went wrong" section unless the source has one
 for c in eks-migration event-driven-migration freelance-systems; do
   F="public/work/${c}/index.html"; [ -f "${F}" ] || fail "case study ${c} not built"
@@ -519,10 +519,10 @@ if grep -rqE 'mixed-language fixture' public; then fail "a draft post leaked int
 while IFS= read -r f; do
   H=$(tr -d '\n' < "$f" | grep -oE '<head>.*</head>' || true)
   [ -n "${H}" ] || continue
-  grep -Eq '<link rel="?alternate"? type="?application/rss\+xml"? [^>]*href="?https://apolo151\.me/index\.xml' <<<"${H}" || fail "$f lacks the combined feed link"
+  grep -Eq '<link rel="?alternate"? type="?application/rss\+xml"? [^>]*href="?https://abdallahismail\.com/index\.xml' <<<"${H}" || fail "$f lacks the combined feed link"
   case "$f" in
-    public/ar/*) grep -Eq '<link rel="?alternate"? type="?application/rss\+xml"? [^>]*href="?https://apolo151\.me/ar/index\.xml' <<<"${H}" || fail "$f lacks the Arabic feed link";;
-    *) grep -Eq '<link rel="?alternate"? type="?application/rss\+xml"? [^>]*href="?https://apolo151\.me/feed\.en\.xml' <<<"${H}" || fail "$f lacks the English feed link";;
+    public/ar/*) grep -Eq '<link rel="?alternate"? type="?application/rss\+xml"? [^>]*href="?https://abdallahismail\.com/ar/index\.xml' <<<"${H}" || fail "$f lacks the Arabic feed link";;
+    *) grep -Eq '<link rel="?alternate"? type="?application/rss\+xml"? [^>]*href="?https://abdallahismail\.com/feed\.en\.xml' <<<"${H}" || fail "$f lacks the English feed link";;
   esac
 done < <(find public -name '*.html' -not -path 'public/en/*')
 # writing fixtures: invented posts across the three categories, built in a scratch dir
