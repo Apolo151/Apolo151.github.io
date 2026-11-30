@@ -16,7 +16,7 @@ Ideas and deferred work. Nothing here is promised; the owner keeps this file ali
 
 ## Owner to-dos before and around launch
 
-- Domain move to `abdallahismail.com` (the code already uses it): add the DNS records for GitHub Pages at the registrar, set the custom domain in the Pages settings and turn on "Enforce HTTPS", set a 301 redirect from `apolo151.me` (keep renewing it), then add the new domain to Google Search Console and submit `/sitemap.xml`.
+- Domain move to `abdallahismail.com` (the code already uses it): add the DNS records for GitHub Pages at the registrar, set the custom domain in the Pages settings and turn on "Enforce HTTPS", delete the old `apolo151.me` DNS records that point to GitHub Pages (the domain is retired, not redirected), then add the new domain to Google Search Console and submit `/sitemap.xml`.
 - Confirm the Machathon team-count figure, or drop the number.
 - Answer the case-study "what went wrong" questions so those sections can be completed.
 - Create the local `.denylist` before launch (copy `.denylist.example`); the local check is the real gate.

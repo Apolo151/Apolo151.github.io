@@ -7,7 +7,7 @@ hugo server            # local preview
 bash tests/build_check.sh   # build and run checks
 ```
 
-The address is `abdallahismail.com`: the custom domain is set in `static/CNAME` (kept) and `baseURL` in `hugo.toml`. The checks in `tests/build_check.sh` expect this host. The old domain `apolo151.me` must redirect to it with a 301 (a DNS or registrar setting, not code).
+The address is `abdallahismail.com`: the custom domain is set in `static/CNAME` (kept) and `baseURL` in `hugo.toml`. The checks in `tests/build_check.sh` expect this host. The old domain `apolo151.me` is retired (owner, 2026-11-30): it is not redirected, and its DNS records that pointed to GitHub Pages must be deleted.
 
 ## Launch checklist
 
