@@ -2,6 +2,7 @@ baseURL = "https://abdallahismail.com/"
 title = "Abdallah Ibrahim Ismail"
 languageCode = "en"
 defaultContentLanguage = "en"
+enableRobotsTXT = true
 defaultContentLanguageInSubdir = false
 
 # One taxonomy: post categories (postmortems, learning-and-exploration, how-this-site-is-built).
